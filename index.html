@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MausamDost</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS (version pinned so a future release can't break the map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Chart.js (version pinned) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-container">
+      <img src="images/logo.png" alt="MausamDost Logo" class="logo-img" />
+      <h1>MausamDost</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section: Current Location -->
+    <section id="current-section" class="card active-section">
+      <div class="section-head">
+        <h2>📍 Current Location</h2>
+        <button id="refresh-btn" title="Refresh">🔄</button>
+      </div>
+
+      <div id="loc-note" class="loc-note"></div>
+      <div id="current-weather" class="info-box">Loading current weather...</div>
+
+      <div class="row">
+        <div class="hourly-column">
+          <h3>⏰ Next 24 Hours</h3>
+          <div id="hourly" class="hourly-scroll"></div>
+          <canvas id="hourlyChart" height="120"></canvas>
+        </div>
+
+        <div class="daily-column">
+          <h3>📅 5-Day Forecast</h3>
+          <div id="forecast" class="forecast-box"></div>
+          <canvas id="dailyChart" height="160"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Map / Search -->
+    <section id="map-section" class="card">
+      <div class="section-head">
+        <h2>🗺 Map &amp; Search</h2>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="city" placeholder="Enter city name (worldwide)" />
+        <button id="searchBtn">Search</button>
+        <label class="small"><input type="checkbox" id="useGeocode" checked /> Use search to center map</label>
+      </div>
+
+      <div id="map" class="map"></div>
+
+      <div class="overlay-controls">
+        <label><input type="radio" name="overlay" value="none" checked /> None</label>
+        <label><input type="radio" name="overlay" value="temp" /> Temperature</label>
+        <label><input type="radio" name="overlay" value="wind" /> Wind</label>
+        <label><input type="radio" name="overlay" value="clouds" /> Clouds</label>
+        <label><input type="radio" name="overlay" value="precip" /> Precipitation</label>
+      </div>
+
+      <div id="result" class="info-box">Click map or search a city to see weather.</div>
+    </section>
+  </main>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <button id="tabCurrent" class="active">🏠 Current</button>
+    <button id="tabMap">🗺 Map</button>
+  </nav>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Our script -->
+  <script src="script.js"></script>
+</body>
+</html>

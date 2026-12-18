@@ -1,0 +1,198 @@
+/* Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+/* App background — JS adds a weather-* class to <body>.
+   A fixed pseudo-element carries the gradient so it can fade smoothly. */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  background: #ff6a00; /* fallback solid color */
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #ff6a00, #ee0979); /* default: sunny */
+  transition: background 1.2s ease;
+}
+
+/* Weather background classes */
+body.weather-sunny::before    { background: linear-gradient(to bottom, #ff6a00, #ee0979); }
+body.weather-cloudy::before   { background: linear-gradient(to bottom, #636e72, #b2bec3); }
+body.weather-rainy::before    { background: linear-gradient(to bottom, #1f3a93, #4a90e2); }
+body.weather-stormy::before   { background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); }
+body.weather-snowy::before    { background: linear-gradient(to bottom, #83a4d4, #b6fbff); }
+body.weather-foggy::before    { background: linear-gradient(to bottom, #757f9a, #d7dde8); }
+body.weather-night::before    { background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); }
+body.weather-default::before  { background: linear-gradient(to bottom, #6a3093, #a044ff); }
+
+/* Header */
+header { padding: 14px 16px; text-align: center; }
+header h1 { font-size: 24px; letter-spacing: 1px; }
+
+/* Logo */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.logo-img {
+  height: 56px;
+  width: 56px;
+  object-fit: contain;
+}
+
+/* Main layout */
+main { flex: 1; padding: 12px; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+/* Card sections */
+.card {
+  background: rgba(255,255,255,0.10);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  backdrop-filter: blur(4px);
+}
+
+/* show/hide */
+.active-section { display: block; }
+#current-section { display: block; }
+#map-section { display: none; }
+
+/* Section head */
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.section-head h2 { font-size: 18px; }
+.section-head button { background: transparent; color: #fff; border: none; font-size: 18px; cursor: pointer; }
+
+.row h3 { font-size: 15px; margin-bottom: 6px; text-align: center; }
+
+.loc-note { font-size: 12px; text-align: center; opacity: 0.9; }
+.loc-note:empty { display: none; }
+.loc-note { margin-bottom: 4px; }
+
+/* Weather icons (the supplied icons have a black background, so they sit on a rounded black tile) */
+.wx-icon {
+  display: block;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 22%;
+  object-fit: contain;
+}
+.mini-icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  background: #000;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Info box (current & result) */
+.info-box {
+  background: rgba(255,255,255,0.95);
+  color: #222;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 680px;
+  margin: 6px auto;
+}
+
+/* hourly scroll */
+.hourly-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 0;
+  margin-bottom: 10px;
+}
+.hour-card {
+  min-width: 88px;
+  background: rgba(255,255,255,0.95);
+  color: #222;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Forecast cards */
+.forecast-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.forecast-day {
+  width: 120px;
+  background: rgba(255,255,255,0.95);
+  color: #222;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* row columns */
+.row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hourly-column { flex: 1 1 420px; min-width: 300px; }
+.daily-column  { flex: 1 1 320px; min-width: 280px; }
+
+/* map */
+.map { width: 100%; height: 420px; border-radius: 8px; overflow: hidden; margin-top: 10px; }
+
+/* search row */
+.search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; justify-content: center; flex-wrap: wrap; }
+.search-row input[type="text"] { padding: 8px; border-radius: 6px; border: none; width: 260px; max-width: 60%; }
+.search-row button { padding: 8px 12px; border-radius: 6px; border: none; background: #fff; color: #ff6a00; font-weight: 600; cursor: pointer; }
+
+/* overlay controls */
+.overlay-controls { display: flex; gap: 8px; margin-top: 8px; justify-content: center; flex-wrap: wrap; color: #fff; }
+.overlay-controls label { font-size: 13px; cursor: pointer; }
+.overlay-controls input { margin-right: 6px; }
+
+/* bottom nav */
+.bottom-nav {
+  display: flex;
+  gap: 6px;
+  justify-content: space-around;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  padding: 10px 0;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000; /* stays above Leaflet panes */
+}
+.bottom-nav button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 2px 14px;
+}
+.bottom-nav button.active { opacity: 1; font-weight: 700; border-bottom: 2px solid #fff; }
+
+/* small screens */
+@media (max-width: 700px) {
+  .row { flex-direction: column; }
+  .hourly-column, .daily-column { min-width: 100%; }
+  .info-box, .forecast-day { width: 92%; }
+}
